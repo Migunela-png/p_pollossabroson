@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pollo Sabroson</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ============================================================
+     IMÁGENES DEL SITIO – Reemplaza el atributo src="" de cada
+     <img> con la ruta de tu imagen. Ejemplo: src="mis-fotos/pollo.jpg"
+     ============================================================ -->
+
+<!-- Imagen hero/banner principal -->
+<img id="img-hero" src="https://images.unsplash.com/photo-1598103442097-8b74394b95c3?w=1400&q=80" alt="Pollo Sabroson banner" style="display:none"/>
+
+<!-- Imágenes de productos -->
+<!-- Pollo a la Brasa -->
+<img id="img-brasa-presa"   src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\6e34a06a-ade6-4ce9-952f-de8247690396.jpg" alt="Presa a la Brasa"  style="display:none"/>
+<img id="img-brasa-cuarto"  src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\fc1e619b-2272-48ec-bb6c-e93c9a968679.jpg" alt="Cuarto a la Brasa" style="display:none"/>
+<img id="img-brasa-entero"  src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\7088c2b0-116b-492f-a220-d5f17f417073.jpg" alt="Entero a la Brasa" style="display:none"/>
+
+<!-- Pollo Broaster -->
+<img id="img-bro-presa"     src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\eab009b5-6e1b-4398-b2ad-c434f4a7dcd1.jpg" alt="Presa Broaster"     style="display:none"/>
+<img id="img-bro-cuarto"    src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\9d941aea-44e1-4d7b-9d9a-28cc5c6db90f.jpg" alt="Cuarto Broaster"    style="display:none"/>
+<img id="img-bro-medio"     src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\ae519b6b-6a68-4b6d-91f3-8395d9e4a902.jpg" alt="Medio Broaster"     style="display:none"/>
+<img id="img-bro-entero"    src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\8b0eb58e-59ac-43e7-b597-1c1496ebde6c.jpg" alt="Entero Broaster"    style="display:none"/>
+
+<!-- Otros -->
+<img id="img-hamburguesa"   src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\7a205b54-3c16-49c4-81cc-6a165128e94b.jpg" alt="Hamburguesa"        style="display:none"/>
+<img id="img-lomito"        src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\30693a49-1f22-4e17-b3f4-e6839d633d9a.jpg" alt="Lomito"               style="display:none"/>
+
+<!-- QR de pago (reemplaza con tu QR real) -->
+<img id="img-qr-pago" src="C:\Users\MASTER\Desktop\proyecto.sabroso\imagenes\f3d64493-e494-4ccd-8198-db2a28bc43b9.jpg" alt="Código QR Pago" style="display:none"/>
+
+
+<!-- ============================================================
+     MODALES
+     ============================================================ -->
+<div id="overlay" onclick="cerrarTodosModales()"></div>
+
+<!-- Modal: Mi Cuenta -->
+<div id="modal-cuenta" class="modal" hidden>
+  <button class="modal-x" onclick="cerrar('modal-cuenta')"><i class="fas fa-times"></i></button>
+  <div class="modal-marca">🍗 POLLO SABROSON</div>
+  <h2>Mi Cuenta</h2>
+  <div class="opt-grid">
+    <button class="opt-card" onclick="mostrarModal('modal-cliente')">
+      <i class="fas fa-user-circle"></i>
+      <strong>Cliente</strong>
+      <span>Inicia sesión o regístrate</span>
+    </button>
+    <button class="opt-card opt-dark" onclick="mostrarModal('modal-admin-login')">
+      <i class="fas fa-lock"></i>
+      <strong>Administrador</strong>
+      <span>Panel de control</span>
+    </button>
+  </div>
+</div>
+
+<!-- Modal: Cliente (login/registro) -->
+<div id="modal-cliente" class="modal modal-tall" hidden>
+  <button class="modal-x" onclick="mostrarModal('modal-cuenta')"><i class="fas fa-chevron-left"></i></button>
+  <div class="tabs-header">
+    <button id="tbtn-login" class="tab-h active" onclick="tab('login')">Ingresar</button>
+    <button id="tbtn-reg"   class="tab-h"        onclick="tab('registro')">Nuevo cliente</button>
+  </div>
+
+  <div id="tab-login" class="tab-body activo">
+    <div class="campo">
+      <label>Correo</label>
+      <input type="email" id="li-email" placeholder="ejemplo@correo.com"/>
+      <span class="err" id="err-li-email"></span>
+    </div>
+    <div class="campo">
+      <label>Contraseña</label>
+      <div class="inp-ojo">
+        <input type="password" id="li-pass" placeholder="Tu contraseña"/>
+        <button onclick="verPass('li-pass')"><i class="fas fa-eye"></i></button>
+      </div>
+      <span class="err" id="err-li-pass"></span>
+    </div>
+    <button class="btn-naranja ancho" onclick="loginCliente()">Ingresar</button>
+    <p class="msg-form" id="msg-login"></p>
+  </div>
+
+  <div id="tab-registro" class="tab-body">
+    <div class="campo">
+      <label>Nombre completo</label>
+      <input type="text" id="rg-nombre" placeholder="Tu nombre"/>
+      <span class="err" id="err-rg-nombre"></span>
+    </div>
+    <div class="campo">
+      <label>Correo</label>
+      <input type="email" id="rg-email" placeholder="ejemplo@correo.com"/>
+      <span class="err" id="err-rg-email"></span>
+    </div>
+    <div class="campo">
+      <label>Contraseña <small>(mín. 8 car., 1 mayúsc., 1 número)</small></label>
+      <div class="inp-ojo">
+        <input type="password" id="rg-pass" placeholder="Contraseña segura" oninput="nivelPass(this.value)"/>
+        <button onclick="verPass('rg-pass')"><i class="fas fa-eye"></i></button>
+      </div>
+      <div id="barra-pass"><div id="barra-fill"></div></div>
+      <span class="err" id="err-rg-pass"></span>
+    </div>
+    <div class="campo">
+      <label>Confirmar contraseña</label>
+      <div class="inp-ojo">
+        <input type="password" id="rg-pass2" placeholder="Repite tu contraseña"/>
+        <button onclick="verPass('rg-pass2')"><i class="fas fa-eye"></i></button>
+      </div>
+      <span class="err" id="err-rg-pass2"></span>
+    </div>
+    <button class="btn-naranja ancho" onclick="registrar()">Crear cuenta</button>
+    <p class="msg-form" id="msg-reg"></p>
+  </div>
+</div>
+
+<!-- Modal: Admin login -->
+<div id="modal-admin-login" class="modal" hidden>
+  <button class="modal-x" onclick="mostrarModal('modal-cuenta')"><i class="fas fa-chevron-left"></i></button>
+  <div class="admin-icono">🛡️</div>
+  <h2>Acceso Administrador</h2>
+  <p class="subtitulo">Solo personal autorizado</p>
+  <div class="campo">
+    <label>Usuario</label>
+    <input type="text" id="adm-user" placeholder="admin"/>
+    <span class="err" id="err-adm-user"></span>
+  </div>
+  <div class="campo">
+    <label>Contraseñ</label>
+    <div class="inp-ojo">
+      <input type="password" id="adm-pass" placeholder="Contraseñ"/>
+      <button onclick="verPass('adm-pass')"><i class="fas fa-eye"></i></button>
+    </div>
+    <span class="err" id="err-adm-pass"></span>
+  </div>
+  <button class="btn-oscuro ancho" onclick="loginAdmin()">Entrar al panel</button>
+  <p class="msg-form" id="msg-admin-login"></p>
+</div>
+
+<!-- Modal: Producto (admin) -->
+<div id="modal-producto" class="modal modal-tall" hidden>
+  <button class="modal-x" onclick="cerrar('modal-producto')"><i class="fas fa-times"></i></button>
+  <h2 id="titulo-modal-prod">Nuevo producto</h2>
+  <input type="hidden" id="prod-id-edit"/>
+  <div class="campo">
+    <label>Nombre</label>
+    <input type="text" id="p-nombre" placeholder="Nombre del producto"/>
+    <span class="err" id="err-p-nombre"></span>
+  </div>
+  <div class="campo">
+    <label>Categoría</label>
+    <select id="p-cat">
+      <option value="brasa">Pollo a la Brasa</option>
+      <option value="broaster">Pollo Broaster</option>
+      <option value="otros">Otros</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label>Precio (Bs)</label>
+    <input type="number" id="p-precio" placeholder="15" min="1"/>
+    <span class="err" id="err-p-precio"></span>
+  </div>
+  <div class="campo">
+    <label>Descripción</label>
+    <textarea id="p-desc" rows="2" placeholder="Descripción breve..."></textarea>
+  </div>
+  <div class="campo">
+    <label>Tipos de presa (separar con coma, vacío si no aplica)</label>
+    <input type="text" id="p-presas" placeholder="Ala, Pecho, Contra, Pierna"/>
+  </div>
+  <div class="campo">
+    <label>URL de imagen</label>
+    <input type="url" id="p-img" placeholder="https://..."/>
+  </div>
+  <button class="btn-naranja ancho" onclick="guardarProducto()"><i class="fas fa-save"></i> Guardar</button>
+  <p class="msg-form" id="msg-prod"></p>
+</div>
+
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="header">
+  <div class="header-wrap">
+    <!-- Mi cuenta (izquierda) -->
+    <button id="btn-cuenta" onclick="abrirCuenta()">
+      <i class="fas fa-user-circle"></i>
+      <span id="lbl-cuenta">Mi Cuenta</span>
+    </button>
+
+    <!-- Logo (centro) -->
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">🍗</span>
+      <span class="logo-text">POLLO<em>SABROSON</em></span>
+    </a>
+
+    <!-- Nav (derecha) -->
+    <nav id="nav">
+      <a href="#inicio"    class="nl" onclick="cerrarNav()">Inicio</a>
+      <a href="#productos" class="nl" onclick="cerrarNav()">Productos</a>
+      <a href="#carrito"   class="nl" onclick="cerrarNav()">
+        Carrito
+        <span id="badge" class="badge">0</span>
+      </a>
+      <a href="#ubicacion" class="nl" onclick="cerrarNav()">Ubicación</a>
+      <a href="#contacto"  class="nl" onclick="cerrarNav()">Contacto</a>
+    </nav>
+
+    <!-- Hamburguesa -->
+    <button id="ham" onclick="toggleNav()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     PANEL DE ADMINISTRACIÓN (página completa separada)
+     ============================================================ -->
+<div id="panel-admin" style="display:none">
+  <aside id="sidebar">
+    <div class="sb-marca">
+      <span>🛡️</span>
+      <div><strong>Admin</strong><small>Pollo Sabroson</small></div>
+    </div>
+    <nav class="sb-nav">
+      <button class="sbn activo" onclick="secAdmin('est')"><i class="fas fa-chart-pie"></i>Estadísticas</button>
+      <button class="sbn" onclick="secAdmin('prods')"><i class="fas fa-drumstick-bite"></i>Productos</button>
+      <button class="sbn" onclick="secAdmin('peds')"><i class="fas fa-receipt"></i>Pedidos</button>
+      <button class="sbn" onclick="secAdmin('ubic')"><i class="fas fa-map-marker-alt"></i>Ubicación</button>
+      <button class="sbn" onclick="secAdmin('cont')"><i class="fas fa-address-book"></i>Contacto</button>
+      <button class="sbn" onclick="secAdmin('pago')"><i class="fas fa-qrcode"></i>Pagos / QR</button>
+      <button class="sbn" onclick="secAdmin('conf')"><i class="fas fa-gear"></i>Configuración</button>
+    </nav>
+    <button class="sb-salir" onclick="salirAdmin()"><i class="fas fa-right-from-bracket"></i>Salir</button>
+  </aside>
+
+  <main id="admin-main">
+    <button id="sb-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+    <!-- Estadísticas -->
+    <section class="asec" id="a-est">
+      <h2><i class="fas fa-chart-pie"></i> Estadísticas</h2>
+      <div class="stat-row">
+        <div class="stat-box naranja">
+          <i class="fas fa-receipt"></i>
+          <div><strong id="st-pedidos">0</strong><span>Pedidos</span></div>
+        </div>
+        <div class="stat-box rojo">
+          <i class="fas fa-users"></i>
+          <div><strong id="st-clientes">0</strong><span>Clientes</span></div>
+        </div>
+        <div class="stat-box amarillo">
+          <i class="fas fa-coins"></i>
+          <div><strong id="st-ventas">0 Bs</strong><span>Ventas</span></div>
+        </div>
+      </div>
+      <h3 class="a-sub">Más solicitados</h3>
+      <div id="top-prods"></div>
+    </section>
+
+    <!-- Productos -->
+    <section class="asec oculto" id="a-prods">
+      <h2><i class="fas fa-drumstick-bite"></i> Productos</h2>
+      <button class="btn-naranja" onclick="abrirModalProd(null)"><i class="fas fa-plus"></i> Nuevo producto</button>
+      <div id="lista-admin-prods" class="admin-prod-grid"></div>
+    </section>
+
+    <!-- Pedidos -->
+    <section class="asec oculto" id="a-peds">
+      <h2><i class="fas fa-receipt"></i> Pedidos</h2>
+      <div id="lista-pedidos"></div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="asec oculto" id="a-ubic">
+      <h2><i class="fas fa-map-marker-alt"></i> Ubicación</h2>
+      <div class="campo"><label>Dirección</label>
+        <input type="text" id="a-dir" placeholder="Av. Principal #123, Warnes..."/>
+      </div>
+      <div class="campo"><label>URL embed Google Maps</label>
+        <input type="url" id="a-mapurl" placeholder="https://maps.google.com/embed?..."/>
+      </div>
+      <div class="campo"><label>Enlace botón Google Maps</label>
+        <input type="url" id="a-maplink" placeholder="https://goo.gl/maps/..."/>
+      </div>
+      <button class="btn-naranja" onclick="guardarUbic()"><i class="fas fa-save"></i> Guardar</button>
+      <p class="msg-form" id="msg-ubic"></p>
+    </section>
+
+    <!-- Contacto -->
+    <section class="asec oculto" id="a-cont">
+      <h2><i class="fas fa-address-book"></i> Contacto</h2>
+      <div class="campo"><label><i class="fab fa-whatsapp"></i> WhatsApp (URL completa)</label>
+        <input type="url" id="a-wa" placeholder="https://wa.me/591XXXXXXXX"/>
+      </div>
+      <div class="campo"><label><i class="fab fa-facebook"></i> Facebook (URL)</label>
+        <input type="url" id="a-fb" placeholder="https://facebook.com/..."/>
+      </div>
+      <div class="campo"><label><i class="fab fa-instagram"></i> Instagram (URL)</label>
+        <input type="url" id="a-ig" placeholder="https://instagram.com/..."/>
+      </div>
+      <div class="campo"><label><i class="fas fa-envelope"></i> Correo</label>
+        <input type="email" id="a-mail" placeholder="contacto@pollosabroson.com"/>
+      </div>
+      <button class="btn-naranja" onclick="guardarContacto()"><i class="fas fa-save"></i> Guardar</button>
+      <p class="msg-form" id="msg-cont"></p>
+    </section>
+
+    <!-- Pagos / QR -->
+    <section class="asec oculto" id="a-pago">
+      <h2><i class="fas fa-qrcode"></i> Pagos / QR</h2>
+      <div class="campo"><label>Imagen del QR (subir archivo)</label>
+        <div class="qr-drop" id="qr-drop">
+          <img id="qr-prev" src="" alt="QR" style="display:none;max-width:180px;border-radius:8px"/>
+          <div id="qr-ph"><i class="fas fa-qrcode"></i><p>Sin QR cargado</p></div>
+        </div>
+        <input type="file" id="qr-file" accept="image/*" onchange="cargarQR(event)"/>
+      </div>
+      <div class="campo"><label>Titular / Banco</label>
+        <input type="text" id="a-titular" placeholder="Ej: Juan Pérez – Banco Unión"/>
+      </div>
+      <div class="campo"><label>Instrucciones de pago</label>
+        <textarea id="a-instr" rows="3" placeholder="Escanea el QR con tu app bancaria..."></textarea>
+      </div>
+      <button class="btn-naranja" onclick="guardarPago()"><i class="fas fa-save"></i> Guardar</button>
+      <p class="msg-form" id="msg-pago"></p>
+    </section>
+
+    <!-- Configuración -->
+    <section class="asec oculto" id="a-conf">
+      <h2><i class="fas fa-gear"></i> Configuración</h2>
+      <h3 class="a-sub">Datos del negocio</h3>
+      <div class="campo"><label>Nombre del negocio</label>
+        <input type="text" id="c-nombre" value="POLLO SABROSON"/>
+      </div>
+      <div class="campo"><label>Slogan</label>
+        <input type="text" id="c-slogan" placeholder="El mejor pollo de la región"/>
+      </div>
+      <h3 class="a-sub">Cambiar contraseña</h3>
+      <div class="campo"><label>Contraseña actual</label>
+        <input type="password" id="c-pass-old"/>
+      </div>
+      <div class="campo"><label>Nueva contraseña</label>
+        <input type="password" id="c-pass-new"/>
+      </div>
+      <div class="campo"><label>Confirmar nueva</label>
+        <input type="password" id="c-pass-new2"/>
+      </div>
+      <button class="btn-naranja" onclick="guardarConf()"><i class="fas fa-save"></i> Guardar cambios</button>
+      <p class="msg-form" id="msg-conf"></p>
+    </section>
+  </main>
+</div><!-- /panel-admin -->
+
+
+<!-- ============================================================
+     SITIO PÚBLICO
+     ============================================================ -->
+<div id="sitio">
+
+  <!-- INICIO / HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-foto">
+      <!-- La imagen del hero viene del <img id="img-hero"> definido arriba -->
+    </div>
+    <div class="hero-capa"></div>
+    <div class="hero-contenido">
+      <p class="hero-eyebrow">Bienvenido a</p>
+      <h1 class="hero-titulo">POLLO<br/><span>SABROSON</span></h1>
+      <p class="hero-sub" id="js-slogan">Crujiente por fuera · Jugoso por dentro</p>
+      <div class="hero-acciones">
+        <a href="#productos" class="btn-naranja grande">
+          <i class="fas fa-drumstick-bite"></i> Ver carta
+        </a>
+        <a href="#ubicacion" class="btn-borde grande">
+          <i class="fas fa-map-marker-alt"></i> Cómo llegar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="sec-productos">
+    <div class="sec-cabeza">
+      <span class="sec-tag">🍗 Nuestra Carta</span>
+      <h2>Elige tu <strong>favorito</strong></h2>
+    </div>
+    <div class="filtros">
+      <button class="fil activo" data-cat="todos" onclick="filtrar(this)">Todos</button>
+      <button class="fil" data-cat="brasa"    onclick="filtrar(this)">🔥 A la Brasa</button>
+      <button class="fil" data-cat="broaster" onclick="filtrar(this)">🍗 Broaster</button>
+      <button class="fil" data-cat="otros"    onclick="filtrar(this)">🍔 Otros</button>
+    </div>
+
+    <!-- TARJETAS DE PRODUCTOS
+         ───────────────────────────────────────────────────────────
+         ESTRUCTURA de cada tarjeta:
+           data-cat="brasa|broaster|otros"  → para filtros
+           La imagen <img> tiene un id que coincide con los
+           <img id="img-XXXX"> definidos arriba. El JS copia el src.
+         ─────────────────────────────────────────────────────────── -->
+
+    <div class="cuadricula" id="cuadricula">
+
+      <!-- ── POLLO A LA BRASA ── -->
+
+      <!-- Presa Brasa: tiene selector de presa -->
+      <div class="tarjeta" data-cat="brasa">
+        <div class="t-foto">
+          <img data-src-id="img-brasa-presa" src="" alt="Presa a la Brasa"/>
+          <span class="t-etiqueta fuego">🔥 Brasa</span>
+        </div>
+        <div class="t-body">
+          <h3>Presa a la Brasa</h3>
+          <p>Dorada al carbón. Elige la presa que más te guste.</p>
+          <div class="t-precio">15 <sup>Bs</sup></div>
+          <!-- Selector de presas: Ala | Pecho | Contra | Pierna -->
+          <div class="t-ctrl">
+            <label>Presa:</label>
+            <select class="sel-presa">
+              <option value="Ala">Ala</option>
+              <option value="Pecho">Pecho</option>
+              <option value="Contra">Contra</option>
+              <option value="Pierna">Pierna</option>
+            </select>
+          </div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuarto Brasa: tiene selector de presa -->
+      <div class="tarjeta" data-cat="brasa">
+        <div class="t-foto">
+          <img data-src-id="img-brasa-cuarto" src="" alt="Cuarto a la Brasa"/>
+          <span class="t-etiqueta fuego">🔥 Brasa</span>
+        </div>
+        <div class="t-body">
+          <h3>Cuarto a la Brasa</h3>
+          <p>Un cuarto de pollo a la brasa con guarnición especial.</p>
+          <div class="t-precio">25 <sup>Bs</sup></div>
+          <!-- Selector de presas para Cuarto Brasa -->
+          <div class="t-ctrl">
+            <label>Presa:</label>
+            <select class="sel-presa">
+              <option value="Ala">Ala</option>
+              <option value="Pecho">Pecho</option>
+              <option value="Contra">Contra</option>
+              <option value="Pierna">Pierna</option>
+            </select>
+          </div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Entero Brasa: sin selector de presa -->
+      <div class="tarjeta" data-cat="brasa">
+        <div class="t-foto">
+          <img data-src-id="img-brasa-entero" src="" alt="Pollo Entero a la Brasa"/>
+          <span class="t-etiqueta fuego">🔥 Brasa</span>
+        </div>
+        <div class="t-body">
+          <h3>Pollo Entero Brasa</h3>
+          <p>Pollo entero a la brasa perfecto para compartir en familia.</p>
+          <div class="t-precio">100 <sup>Bs</sup></div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- ── POLLO BROASTER ── -->
+
+      <!-- Presa Broaster: tiene selector de presa -->
+      <div class="tarjeta" data-cat="broaster">
+        <div class="t-foto">
+          <img data-src-id="img-bro-presa" src="" alt="Presa Broaster"/>
+          <span class="t-etiqueta dorado">🍗 Broaster</span>
+        </div>
+        <div class="t-body">
+          <h3>Presa Broaster</h3>
+          <p>Crujiente por fuera, jugosa por dentro. Estilo americano.</p>
+          <div class="t-precio">15 <sup>Bs</sup></div>
+          <!-- Selector de presas para Presa Broaster -->
+          <div class="t-ctrl">
+            <label>Presa:</label>
+            <select class="sel-presa">
+              <option value="Ala">Ala</option>
+              <option value="Pecho">Pecho</option>
+              <option value="Contra">Contra</option>
+              <option value="Pierna">Pierna</option>
+            </select>
+          </div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuarto Broaster: tiene selector de presa -->
+      <div class="tarjeta" data-cat="broaster">
+        <div class="t-foto">
+          <img data-src-id="img-bro-cuarto" src="" alt="Cuarto Broaster"/>
+          <span class="t-etiqueta dorado">🍗 Broaster</span>
+        </div>
+        <div class="t-body">
+          <h3>Cuarto Broaster</h3>
+          <p>Un cuarto crujiente con papas y ensalada incluida.</p>
+          <div class="t-precio">25 <sup>Bs</sup></div>
+          <!-- Selector de presas para Cuarto Broaster -->
+          <div class="t-ctrl">
+            <label>Presa:</label>
+            <select class="sel-presa">
+              <option value="Ala">Ala</option>
+              <option value="Pecho">Pecho</option>
+              <option value="Contra">Contra</option>
+              <option value="Pierna">Pierna</option>
+            </select>
+          </div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Medio Broaster: sin selector de presa -->
+      <div class="tarjeta" data-cat="broaster">
+        <div class="t-foto">
+          <img data-src-id="img-bro-medio" src="" alt="Medio Broaster"/>
+          <span class="t-etiqueta dorado">🍗 Broaster</span>
+        </div>
+        <div class="t-body">
+          <h3>Medio Broaster</h3>
+          <p>Medio pollo broaster crujiente y dorado para dos.</p>
+          <div class="t-precio">50 <sup>Bs</sup></div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Entero Broaster: sin selector de presa -->
+      <div class="tarjeta" data-cat="broaster">
+        <div class="t-foto">
+          <img data-src-id="img-bro-entero" src="" alt="Entero Broaster"/>
+          <span class="t-etiqueta dorado">🍗 Broaster</span>
+        </div>
+        <div class="t-body">
+          <h3>Pollo Entero Broaster</h3>
+          <p>Pollo entero broaster para la familia, crujiente completo.</p>
+          <div class="t-precio">100 <sup>Bs</sup></div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- ── OTROS ── -->
+
+      <!-- Hamburguesa: sin selector de presa -->
+      <div class="tarjeta" data-cat="otros">
+        <div class="t-foto">
+          <img data-src-id="img-hamburguesa" src="" alt="Hamburguesa"/>
+          <span class="t-etiqueta verde">🍔 Otros</span>
+        </div>
+        <div class="t-body">
+          <h3>Hamburguesa</h3>
+          <p>Hamburguesa especial con lechuga, tomate y salsa de la casa.</p>
+          <div class="t-precio">15 <sup>Bs</sup></div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Lomito: sin selector de presa -->
+      <div class="tarjeta" data-cat="otros">
+        <div class="t-foto">
+          <img data-src-id="img-lomito" src="" alt="Lomito"/>
+          <span class="t-etiqueta verde">🍔 Otros</span>
+        </div>
+        <div class="t-body">
+          <h3>Lomito</h3>
+          <p>Lomito jugoso con papas fritas y salsas especiales de la casa.</p>
+          <div class="t-precio">15 <sup>Bs</sup></div>
+          <div class="t-ctrl">
+            <label>Cantidad:</label>
+            <div class="cantidad">
+              <button onclick="cambQty(this,-1)">−</button>
+              <span>1</span>
+              <button onclick="cambQty(this,1)">+</button>
+            </div>
+          </div>
+          <button class="btn-carrito" onclick="agregar(this)">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /cuadricula -->
+  </section>
+
+  <!-- CARRITO -->
+  <section id="carrito" class="sec-carrito">
+    <div class="sec-cabeza claro">
+      <span class="sec-tag">🛒</span>
+      <h2>Tu <strong>Carrito</strong></h2>
+    </div>
+    <div class="carrito-wrap" id="carrito-wrap">
+      <!-- Vacío -->
+      <div id="carrito-vacio" class="vacio">
+        <div class="vacio-ico">🛒</div>
+        <p>Tu carrito está vacío</p>
+        <a href="#productos" class="btn-naranja">Ver productos</a>
+      </div>
+      <!-- Con items -->
+      <div id="carrito-items-wrap" style="display:none">
+        <div id="carrito-items"></div>
+        <div class="resumen">
+          <div class="resumen-fila"><span>Subtotal</span><span id="subtotal">0 Bs</span></div>
+          <div class="resumen-fila total"><span>TOTAL</span><strong id="total">0 Bs</strong></div>
+          <button class="btn-naranja ancho grande" onclick="irAFormulario()">
+            <i class="fas fa-check-circle"></i> Confirmar pedido
+          </button>
+          <button class="btn-borde ancho" onclick="vaciarCarrito()">
+            <i class="fas fa-trash"></i> Vaciar carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE PEDIDO -->
+  <section id="formulario" class="sec-form oculto">
+    <div class="sec-cabeza">
+      <span class="sec-tag">📋</span>
+      <h2>Datos de <strong>entrega</strong></h2>
+    </div>
+    <div class="form-card">
+      <div class="campo">
+        <label><i class="fas fa-user"></i> Nombre completo</label>
+        <input type="text" id="f-nombre" placeholder="Tu nombre completo"/>
+        <span class="err" id="err-f-nombre"></span>
+      </div>
+      <div class="campo">
+        <label><i class="fas fa-phone"></i> Número de celular</label>
+        <input type="tel" id="f-cel" placeholder="Ej: 78901234"/>
+        <span class="err" id="err-f-cel"></span>
+      </div>
+      <div class="campo">
+        <label><i class="fas fa-map-marker-alt"></i> Dirección de entrega</label>
+        <input type="text" id="f-dir" placeholder="Calle, número, barrio..."/>
+        <span class="err" id="err-f-dir"></span>
+      </div>
+      <div class="campo">
+        <label><i class="fas fa-list"></i> Resumen del pedido</label>
+        <textarea id="f-resumen" rows="3" readonly></textarea>
+      </div>
+      <div class="campo">
+        <label><i class="fas fa-comment-dots"></i> Instrucciones adicionales</label>
+        <textarea id="f-instr" rows="2" placeholder="Ej: sin cebolla, extra crujiente..."></textarea>
+      </div>
+      <button class="btn-naranja ancho grande" onclick="procesarPedido()">
+        <i class="fas fa-arrow-right"></i> Continuar al pago
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGO -->
+  <section id="pago" class="sec-pago oculto">
+    <div class="sec-cabeza">
+      <span class="sec-tag">💳</span>
+      <h2>Completa tu <strong>pago</strong></h2>
+    </div>
+    <div class="pago-card">
+      <p class="pago-desc">Escanea el código QR con la app de tu banco o billetera digital:</p>
+      <div class="qr-marco">
+        <!-- Imagen QR del pago – viene del <img id="img-qr-pago"> definido arriba -->
+        <img id="qr-pago-sitio" src="" alt="QR Pago" style="display:none"/>
+        <div id="qr-vacio-sitio" class="qr-vacio">
+          <i class="fas fa-qrcode"></i>
+          <p>QR de pago</p>
+          <small>Administrador: sube el QR desde el panel</small>
+        </div>
+      </div>
+      <p id="pago-titular" class="pago-titular"></p>
+      <p id="pago-instr" class="pago-instr">Escanea el QR con tu aplicación bancaria para completar el pago.</p>
+      <div class="pago-total">
+        <span>Total a pagar:</span>
+        <strong id="pago-monto">0 Bs</strong>
+      </div>
+      <button class="btn-verde ancho grande" onclick="pedidoListo()">
+        <i class="fas fa-check-double"></i> ¡Ya realicé el pago!
+      </button>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section id="ubicacion" class="sec-ubic">
+    <div class="sec-cabeza">
+      <span class="sec-tag">📍</span>
+      <h2>Dónde <strong>encontrarnos</strong></h2>
+      <p id="txt-direccion" class="sec-sub">Warnes, Santa Cruz – Bolivia</p>
+    </div>
+    <div class="mapa-contenedor">
+      <iframe
+        id="mapa-iframe"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3795.0!2d-63.169!3d-17.508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTc!5e0!3m2!1ses!2sbo!4v1!5m2!1ses!2sbo"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Pollo Sabroson">
+      </iframe>
+    </div>
+    <div class="mapa-btn-wrap">
+      <a id="btn-maps" href="https://maps.google.com" target="_blank" class="btn-maps">
+        <i class="fas fa-map-marked-alt"></i> Abrir en Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="sec-contacto">
+    <div class="sec-cabeza">
+      <span class="sec-tag">📞</span>
+      <h2>Contáctanos</h2>
+    </div>
+    <div class="contacto-grid">
+      <a id="lnk-wa" href="https://wa.me/59178901234" target="_blank" class="cont-card wa">
+        <i class="fab fa-whatsapp"></i>
+        <strong>WhatsApp</strong>
+        <span>Escríbenos ahora</span>
+      </a>
+      <a id="lnk-fb" href="https://facebook.com/" target="_blank" class="cont-card fb">
+        <i class="fab fa-facebook"></i>
+        <strong>Facebook</strong>
+        <span>Síguenos</span>
+      </a>
+      <a id="lnk-ig" href="https://instagram.com/" target="_blank" class="cont-card ig">
+        <i class="fab fa-instagram"></i>
+        <strong>Instagram</strong>
+        <span>Síguenos</span>
+      </a>
+      <a id="lnk-mail" href="mailto:contacto@pollosabroson.com" class="cont-card em">
+        <i class="fas fa-envelope"></i>
+        <strong>Correo</strong>
+        <span id="lbl-mail">contacto@pollosabroson.com</span>
+      </a>
+    </div>
+  </section>
+
+</div><!-- /sitio -->
+
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-wrap">
+    <div class="foot-logo">🍗 <strong id="foot-nombre">POLLO SABROSON</strong></div>
+    <p id="foot-slogan" class="foot-slogan">El sabor que te conquista cada vez</p>
+    <div class="foot-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <p class="foot-copy">© 2026 Pollo Sabroson · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- Toast de notificaciones -->
+<div id="toast" class="toast oculto"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
